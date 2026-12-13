@@ -262,7 +262,7 @@ function standard_failure_detector(desync, crec)
 			if #desync.dis.payload>0 and arg.retrans and arg.retrans>0 and arg.maxseq>0 and seq<=arg.maxseq then
 				if is_retransmission(desync) then
 					crec.retrans = math.min((crec.retrans or 0) + 1, arg.retrans)
-					DLOG("standard_failure_detector: retransmission "..crec.retrans.."/"..arg.retrans)
+					if b_debug then DLOG("standard_failure_detector: retransmission "..crec.retrans.."/"..arg.retrans) end
 					trigger = crec.retrans>=arg.retrans
 					crec.retrans_failure = trigger
 				end

@@ -4579,11 +4579,12 @@ function standard_success_detector(desync, crec)
 - arg: maxseq - the outgoing relative sequence threshold for marking a success. Default is 32768. Purpose: Sufficient data has been sent without the stream stalling due to blocking.
 - arg: inseq - the incoming relative sequence threshold for marking a success. Default is 4096. Purpose: A heuristic indication of transport progress.
 - arg: udp_out, udp_in - more than `udp_in` UDP packets received, provided that `udp_out` > 0. Purpose: A heuristic indication of transport progress.
+- arg: no_http_redirect - do not analyze HTTP replies
 
 Standard success detector.
 
 TCP success requires a non-empty, non-retransmitted data packet without RST
-or FIN, whose starting relative sequence is strictly above the threshold.
+or FIN, with a starting relative sequence strictly above the threshold or an HTTP reply not classified as a DPI redirect.
 Neither byte progress nor UDP packet counts prove application success.
 
 ### standard_failure_detector

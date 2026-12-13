@@ -8,6 +8,7 @@
 #include "helpers.h"
 #include "sec.h"
 #include "timer.h"
+#include "applist.h"
 
 #include <sys/param.h>
 #include <sys/types.h>
@@ -201,7 +202,7 @@ struct params_s
 	t_conntrack conntrack;
 	bool ctrack_disable, server;
 
-#ifdef HAS_FILTER_SSID
+#if HAS_FILTER_SSID == 1
 	bool filter_ssid_present;
 #endif
 
